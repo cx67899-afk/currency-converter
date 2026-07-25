@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f0e8" />
+    <meta name="description" content="简洁、实时更新的在线汇率换算工具" />
+    <title>实时汇率换算</title>
+    <link rel="preconnect" href="https://api.frankfurter.dev" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="汇率换算首页">
+          <span class="brand-mark">↗</span>
+          <span>RATE<span>NOW</span></span>
+        </a>
+        <div class="live-badge" id="liveBadge" role="status">
+          <span class="live-dot"></span>
+          <span id="liveText">正在连接</span>
+        </div>
+      </header>
+
+      <section class="hero" aria-labelledby="pageTitle">
+        <p class="eyebrow">实时参考汇率 · CURRENCY CONVERTER</p>
+        <h1 id="pageTitle"><span id="heroAmount">1,000</span> <span id="heroFrom">美元</span><br class="mobile-break" />兑<span id="heroTo">人民币</span></h1>
+        <p class="intro">按最新可用参考汇率换算，数字清楚，来源透明。实际到账金额可能因银行或平台费用而不同。</p>
+      </section>
+
+      <section class="converter" aria-label="汇率换算器">
+        <div class="rate-summary">
+          <span>中间市场参考汇率</span>
+          <strong id="cardRate">正在获取最新数据…</strong>
+        </div>
+        <div class="field-block">
+          <label for="amount">金额</label>
+          <div class="amount-row">
+            <input id="amount" type="text" inputmode="decimal" value="1,000" autocomplete="off" />
+            <div class="currency-picker" data-currency-picker>
+              <select id="fromCurrency" class="native-currency-select" aria-label="原始货币"></select>
+              <button class="currency-trigger" id="fromCurrencyTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="fromCurrencyList">
+                <span class="flag" id="fromFlag" aria-hidden="true">🇺🇸</span>
+                <span class="currency-trigger-text" id="fromCurrencyText">USD · 美元</span>
+                <span class="chevron" aria-hidden="true">⌄</span>
+              </button>
+              <div class="currency-menu" id="fromCurrencyMenu" hidden>
+                <input class="currency-search" id="fromCurrencySearch" type="search" placeholder="搜索国家、货币或代码" autocomplete="off" aria-label="搜索原始货币" />
+                <div class="currency-list" id="fromCurrencyList" role="listbox" aria-label="原始货币列表"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="swap" id="swapButton" type="button" aria-label="交换两个币种" title="交换币种">↕</button>
+
+        <div class="field-block result-block">
+          <label>换算结果</label>
+          <div class="result-row">
+            <output id="result" aria-live="polite">—</output>
+            <div class="currency-picker" data-currency-picker>
+              <select id="toCurrency" class="native-currency-select" aria-label="目标货币"></select>
+              <button class="currency-trigger" id="toCurrencyTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="toCurrencyList">
+                <span class="flag" id="toFlag" aria-hidden="true">🇨🇳</span>
+                <span class="currency-trigger-text" id="toCurrencyText">CNY · 人民币</span>
+                <span class="chevron" aria-hidden="true">⌄</span>
+              </button>
+              <div class="currency-menu" id="toCurrencyMenu" hidden>
+                <input class="currency-search" id="toCurrencySearch" type="search" placeholder="搜索国家、货币或代码" autocomplete="off" aria-label="搜索目标货币" />
+                <div class="currency-list" id="toCurrencyList" role="listbox" aria-label="目标货币列表"></div>
+              </div>
+            </div>
+          </div>
+          <p class="rate-line" id="rateLine">正在获取最新汇率…</p>
+        </div>
+
+        <div class="converter-footer">
+          <p id="updateTime">数据更新中</p>
+          <button id="refreshButton" type="button"><span>↻</span> 刷新汇率</button>
+        </div>
+      </section>
+
+      <section class="facts" aria-label="服务特点">
+        <article>
+          <span class="fact-number">01</span>
+          <div><h2>自动更新</h2><p>每 30 分钟检查一次最新参考汇率。</p></div>
+        </article>
+        <article>
+          <span class="fact-number">02</span>
+          <div><h2>透明可靠</h2><p>数据来自多家央行的公开参考汇率。</p></div>
+        </article>
+        <article>
+          <span class="fact-number">03</span>
+          <div><h2>隐私友好</h2><p>所有金额计算都在你的浏览器中完成。</p></div>
+        </article>
+      </section>
+
+      <footer>
+        <p>汇率仅供参考，实际成交价可能包含点差与手续费。</p>
+        <a href="https://frankfurter.dev/" target="_blank" rel="noreferrer">数据来源：Frankfurter ↗</a>
+      </footer>
+    </main>
+    <script src="app.js" defer></script>
+  </body>
+</html>
